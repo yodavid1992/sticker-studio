@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Dependencies, generated outputs and local test assets excluded from distribution"
+paths = [
+  '''(^|[/\\])(?:node_modules|out|build|dist|coverage|playwright-report|test-results)([/\\]|$)''',
+  '''(^|[/\\])video\.mp4$''',
+  '''(^|[/\\])sound-mascot\.webp$''',
+]

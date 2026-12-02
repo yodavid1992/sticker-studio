@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": false, "rewriteRelativeImportExtensions": true, "rootDir": ".", "outDir": "./build" },
+  "include": ["apps/api/src/**/*.ts", "packages/**/*.ts"]
+}

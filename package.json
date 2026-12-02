@@ -1,0 +1,72 @@
+{
+  "name": "sticker-studio",
+  "version": "0.1.0",
+  "description": "Self-hosted studio for static, animated and experimental native WhatsApp sound stickers",
+  "author": "Sticker Studio",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "studio": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/cli.ts",
+    "check": "tsc --noEmit && tsc --noEmit -p apps/web/tsconfig.json",
+    "test": "node --experimental-strip-types --test test/protocol.test.ts test/pack.test.ts test/incoming.test.ts",
+    "test:api": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --config vitest.config.ts",
+    "test:e2e": "playwright test",
+    "lint": "eslint apps packages",
+    "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
+    "dev:api": "node --env-file-if-exists=.env --experimental-strip-types --watch apps/api/src/server.ts",
+    "dev:web": "vite apps/web --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "tsc -p tsconfig.api.json",
+    "build:web": "vite build apps/web",
+    "start": "node --env-file-if-exists=.env build/apps/api/src/server.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@zip.js/zip.js": "2.25.1",
+    "baileys": "7.0.0-rc14",
+    "clsx": "^2.1.1",
+    "express": "^5.3.0",
+    "i18next": "^26.3.4",
+    "ipaddr.js": "^2.2.0",
+    "libphonenumber-js": "^1.13.17",
+    "lucide-react": "^1.85.0",
+    "multer": "^2.5.0",
+    "pino": "^9.6.0",
+    "protobufjs": "^7.5.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^16.6.6",
+    "react-router-dom": "^7.18.7",
+    "tailwind-merge": "^3.7.3",
+    "wavesurfer.js": "^7.12.12",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^9.39.5",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

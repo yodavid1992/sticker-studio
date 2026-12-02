@@ -1,0 +1,256 @@
+openapi: 3.1.0
+info:
+  title: Sticker Studio API
+  version: 0.1.0
+servers:
+  - url: /api
+security:
+  - ownerCookie: []
+paths:
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { type: object, properties: { status: { const: ok } } } } } }
+  /session:
+    get:
+      summary: Initialize browser ownership
+      security: []
+      responses:
+        '200':
+          description: Browser session ready
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { type: object, required: [csrf], properties: { csrf: { type: string } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /capabilities:
+    get:
+      summary: Read enabled providers and limits
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { type: object, properties: { whatsapp: { type: boolean }, send: { type: boolean }, youtube: { type: boolean }, tiktok: { type: boolean }, ytdlp: { type: boolean }, ytdlpVersion: { type: string }, maxUploadBytes: { type: integer }, maxDuration: { type: integer } } } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /media/upload:
+    post:
+      summary: Validate and retain a local media file
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, required: [file], properties: { file: { type: string, format: binary } } } } } }
+      responses:
+        '201': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Media' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /media/metadata:
+    post:
+      summary: Read an owned asset’s metadata
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [id], properties: { id: { type: string, format: uuid } } } } } }
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Media' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /media/import:
+    post:
+      summary: Resolve permitted remote metadata or manual fallback
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [url], properties: { url: { type: string } } } } } }
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { type: object } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /media/extract-audio:
+    post:
+      summary: Encode part of an owned source to Ogg Opus
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [id], properties: { id: { type: string, format: uuid }, start: { type: number }, duration: { type: number } } } } } }
+      responses:
+        '201': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Media' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /media/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Read owned media bytes
+      responses:
+        '200': { description: 'Success', content: { application/octet-stream: { schema: { type: string, format: binary } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    delete:
+      summary: Delete owned media
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      responses:
+        '204': { description: 'Deleted' }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /stickers/preview:
+    post:
+      summary: Queue a generated preview
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RenderRequest' } } } }
+      responses:
+        '202': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Job' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /stickers/create:
+    post:
+      summary: Queue sticker generation
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RenderRequest' } } } }
+      responses:
+        '202': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Job' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /jobs/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Read an owned render job
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Job' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /jobs/{id}/cancel:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      summary: Cancel a queued or running job
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Job' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /stickers/{id}/status:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Read an owned generation result
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Result' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /stickers/{id}/download:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Download an available format
+      parameters:
+        - { name: format, in: query, schema: { type: string, enum: [webp, png, gif, mp4, mp3, ogg, stickerstudio], default: webp } }
+        - { name: inline, in: query, schema: { type: string, enum: ['1'] } }
+      responses:
+        '200': { description: 'Success', content: { application/octet-stream: { schema: { type: string, format: binary } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /stickers/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    delete:
+      summary: Delete the generated files
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      responses:
+        '204': { description: 'Deleted' }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /packs/create:
+    post:
+      summary: Generate an ordered conventional visual pack
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [ids, title, author], properties: { ids: { type: array, items: { type: string, format: uuid }, minItems: 3, maxItems: 30, uniqueItems: true }, title: { type: string }, author: { type: string }, coverId: { type: string, format: uuid } } } } } }
+      responses:
+        '201': { description: 'Success', content: { application/json: { schema: { type: object, properties: { id: { type: string, format: uuid }, bytes: { type: integer } } } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /packs/{id}/download:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Download conventional pack
+      responses:
+        '200': { description: 'Success', content: { application/zip: { schema: { type: string, format: binary } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /whatsapp/sessions:
+    post:
+      summary: Start temporary ownership-confirmed linking
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [phoneNumber, acknowledged], properties: { phoneNumber: { type: string }, acknowledged: { const: true } } } } } }
+      responses:
+        '201': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /whatsapp/sessions/{sessionId}/pairing-code:
+    parameters:
+      - { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      summary: Generate the actual temporary pairing code
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { allOf: [{ $ref: '#/components/schemas/Session' }, { type: object, properties: { pairingCode: { type: string } } }] } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /whatsapp/sessions/{sessionId}:
+    parameters:
+      - { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Read an owned session
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    delete:
+      summary: Disconnect and release temporary credentials
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /whatsapp/sessions/{sessionId}/send:
+    parameters:
+      - { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      summary: Send an owned sticker with explicit confirmation
+      security:
+        - ownerCookie: []
+          csrfHeader: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [stickerId, recipientPhoneNumber, idempotencyKey, confirmed], properties: { stickerId: { type: string, format: uuid }, recipientPhoneNumber: { type: string }, idempotencyKey: { type: string, format: uuid }, confirmed: { const: true } } } } } }
+      responses:
+        '202': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Delivery' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /whatsapp/sessions/{sessionId}/messages/{messageId}:
+    parameters:
+      - { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
+      - { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Read redacted message delivery
+      responses:
+        '200': { description: 'Success', content: { application/json: { schema: { $ref: '#/components/schemas/Delivery' } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /whatsapp/sessions/{sessionId}/events:
+    parameters:
+      - { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      summary: Stream redacted session and delivery snapshots
+      responses:
+        '200': { description: 'Success', content: { text/event-stream: { schema: { type: string } } } }
+        default: { description: 'Error', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+components:
+  securitySchemes:
+    ownerCookie: { type: apiKey, in: cookie, name: sticker_owner }
+    csrfHeader: { type: apiKey, in: header, name: X-CSRF-Token }
+  schemas:
+    Error: { type: object, required: [error], properties: { error: { type: string } } }
+    Media: { type: object, required: [id, kind, mime, duration, width, height, hasAudio, bytes], properties: { id: { type: string, format: uuid }, kind: { type: string, enum: [image, animation, video, audio] }, mime: { type: string }, duration: { type: [number, 'null'] }, width: { type: [integer, 'null'] }, height: { type: [integer, 'null'] }, hasAudio: { type: boolean }, bytes: { type: integer } } }
+    RenderRequest: { type: object, required: [visualId, editor], properties: { visualId: { type: string, format: uuid }, audioId: { type: string, format: uuid }, editor: { type: object, properties: { kind: { type: string, enum: [static, animated, sound], default: sound }, start: { type: number }, duration: { type: number, minimum: 1, maximum: 10, default: 5 }, audioStart: { type: number }, speed: { type: number }, audioSpeed: { type: number }, fps: { type: integer }, fit: { type: string, enum: [contain, cover] }, zoom: { type: number }, rotation: { type: integer, enum: [0, 90, 180, 270] }, x: { type: integer }, y: { type: integer }, background: { type: string }, text: { type: string }, textColor: { type: string }, textSize: { type: integer }, textPosition: { type: string, enum: [top, center, bottom] }, textAlign: { type: string, enum: [left, center, right] }, outline: { type: boolean }, emoji: { type: string }, effect: { type: string, enum: [none, mono, vivid] }, volume: { type: number }, fadeIn: { type: number }, fadeOut: { type: number }, mute: { type: boolean }, normalize: { type: boolean } } } } }
+    Job: { type: object, required: [id, status], properties: { id: { type: string, format: uuid }, status: { type: string, enum: [QUEUED, PROCESSING, OPTIMIZING, READY, CANCELLED, FAILED] }, result: { $ref: '#/components/schemas/Result' }, error: { type: string }, elapsedMs: { type: integer } } }
+    Result: { type: object, required: [id, kind, formats, seconds, bytes], properties: { id: { type: string, format: uuid }, kind: { type: string }, formats: { type: array, items: { type: string } }, seconds: { type: number }, bytes: { type: integer } } }
+    Session: { type: object, required: [sessionId, status, connected, maskedPhoneNumber], properties: { sessionId: { type: string, format: uuid }, status: { type: string, enum: [CREATED, GENERATING_PAIRING_CODE, WAITING_FOR_PAIRING, CONNECTING, CONNECTED, RECONNECTING, PAIRING_EXPIRED, DISCONNECTING, DISCONNECTED, EXPIRED, FAILED] }, connected: { type: boolean }, maskedPhoneNumber: { type: string }, manualRevoke: { type: boolean }, error: { type: string } } }
+    Delivery: { type: object, required: [messageId, status, serverAcknowledged], properties: { messageId: { type: string, format: uuid }, status: { type: string, enum: [UPLOADING_MEDIA, SENDING, SERVER_ACKNOWLEDGED, DELIVERED, DELIVERY_UNKNOWN, FAILED] }, serverAcknowledged: { type: boolean } } }
