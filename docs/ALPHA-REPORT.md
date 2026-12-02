@@ -33,7 +33,8 @@ Se incorporaron i18next, Zustand, Lucide, Radix UI, Manrope, WaveSurfer, libphon
 | Panel web de WhatsApp | Implementada sin validación funcional | Código real mediante Baileys al habilitar el módulo, confirmación por envío y estados. La prueba con teléfono requiere autorización separada. |
 | Aislamiento y expiración de WhatsApp | Implementada con pruebas parciales | Aislamiento y expiración probados sin red. Revocación en Dispositivos vinculados, reconexión y recibos requieren prueba real. |
 | Paquete nativo o `.wastickers` con audio utilizable en WhatsApp | Experimental | PoC 02 y PoC 03 documentan las pruebas y los límites observados. |
-| Publicación y licenciamiento | Bloqueada | Aprobación del titular y revisión de distribución pendientes. La carpeta local carece de historial Git. |
+| Licencia del código original | Implementada | GPL-3.0-only adoptada después de las pruebas de la alpha. |
+| Distribución de artefactos | Bloqueada | Pendiente el cumplimiento documentado para imágenes y binarios. En la evaluación inicial aún no había historial Git local verificable. |
 
 ## Rendimiento local
 
@@ -78,4 +79,4 @@ La [ilustración de demostración](../apps/web/public/sound-mascot.webp) se gene
 
 ## Validación necesaria para la publicación
 
-Realizar una prueba web con números autorizados y verificar vinculación, icono, reproducción, favoritos, reenvío con audio y revocación en el teléfono. Establecer la licencia del código original, revisar los avisos de la imagen y analizar el historial del repositorio cuando esté disponible. Publicar el código y la imagen solamente tras la aprobación correspondiente.
+Realizar una prueba web con números autorizados y verificar vinculación, icono, reproducción, favoritos, reenvío con audio y revocación en el teléfono. Completar los avisos y la entrega del código fuente correspondiente para los artefactos que se quieran distribuir. Revisar el historial del repositorio antes de la publicación correspondiente.

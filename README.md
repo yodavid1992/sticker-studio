@@ -1,5 +1,7 @@
 # Sticker Studio
 
+[![Licencia GPL-3.0-only](https://img.shields.io/badge/licencia-GPL--3.0--only-blue)](LICENSE)
+
 <img src="apps/web/public/mark.svg" width="64" height="64" alt="Logotipo de Sticker Studio">
 
 Editor web autoalojado de stickers estáticos, animados y con audio. Recorta archivos locales, añade texto y símbolos, exporta resultados y guarda proyectos en el navegador. La integración experimental con WhatsApp usa una sesión temporal de la cuenta que el usuario vincula. Está deshabilitada por defecto.
@@ -158,10 +160,14 @@ Message.audioStickerMessage                         campo 134
 
 ## Licencias
 
+El código original de Sticker Studio se distribuye bajo la **Licencia Pública General de GNU, únicamente en su versión 3** (`GPL-3.0-only`). Cada componente de terceros conserva su licencia y sus avisos originales. La distribución de imágenes Docker, binarios y otros artefactos compilados queda pendiente del cumplimiento documentado para cada artefacto.
+
+[Texto completo de GPLv3](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md) · [Auditoría y obligaciones de distribución](docs/LICENSE-AUDIT.md)
+
 | Componente | Licencia declarada y alcance |
 | --- | --- |
 | Baileys `7.0.0-rc14` | MIT. [Licencia](https://github.com/WhiskeySockets/Baileys/blob/v7.0.0-rc14/LICENSE) |
-| `libsignal` `6.0.0`, transitiva de Baileys | GPL-3.0 en el paquete instalado. Requiere revisión antes de redistribuir una aplicación que la incluya. [Repositorio de WhiskeySockets](https://github.com/WhiskeySockets/libsignal-node) |
+| `libsignal` `6.0.0`, transitiva de Baileys | GPLv3, declarada como `GPL-3.0` en el paquete instalado. Compatible con la versión adoptada para Sticker Studio. Su redistribución requiere conservar sus avisos y ofrecer el código fuente correspondiente. [Repositorio de WhiskeySockets](https://github.com/WhiskeySockets/libsignal-node) |
 | Pino, Protobuf.js, TypeScript y `@types/node` | MIT, BSD-3-Clause, Apache-2.0 y MIT, respectivamente. `package-lock.json` registra versiones y declaraciones de licencia de las dependencias resueltas. El lockfile también incluye binarios opcionales de Sharp con obligaciones propias según la plataforma. |
 | FFmpeg y FFprobe | LGPL-2.1 o posterior en la configuración base, con GPL según las opciones de compilación. La CLI invoca los ejecutables instalados. Para redistribuirlos, revisa la compilación exacta y sus avisos. [Licencia y configuración](https://ffmpeg.org/legal.html) |
 | `raditted/whatsapp-sound-sticker` | El repositorio y su manifiesto no muestran una licencia explícita. Se consultó como referencia de interoperabilidad y la implementación de esta CLI es propia. [Repositorio](https://github.com/raditted/whatsapp-sound-sticker) |

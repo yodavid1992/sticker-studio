@@ -14,11 +14,11 @@ La integración de WhatsApp es experimental y está desactivada por defecto. La 
 - Descripción “Open-source sticker creator with video editing, audio extraction, animated stickers and experimental native WhatsApp Sound Sticker support.”
 - Temas `stickers`, `sticker-maker`, `sound-stickers`, `whatsapp`, `webp`, `opus`, `ffmpeg`, `yt-dlp`, `react`, `typescript`, `nodejs`, `open-source`, `video-editor`, `audio-editor`, `self-hosted`, `docker`
 
-Git está disponible localmente. La carpeta actual carece de un repositorio Git, un remoto y un historial verificables. GitHub CLI no está disponible en el entorno de evaluación.
+Git está disponible localmente y el repositorio tiene historial y un remoto `origin` configurado. GitHub CLI no está disponible en el entorno de evaluación.
 
 ## Publicación manual tras las aprobaciones
 
-Usa el repositorio designado por el titular una vez concluida la prueba real, aprobada la licencia y revisados el árbol y su historial. Inspecciona el destino, los archivos preparados y la rama antes de publicar.
+Usa el repositorio designado por el titular una vez concluida la prueba real y revisados el árbol y su historial. El código original se licencia bajo GPL-3.0-only. Para publicar artefactos, verifica las obligaciones de [distribución](LICENSE-AUDIT.md). Inspecciona el destino, los archivos preparados y la rama antes de publicar.
 
 ```sh
 git status --short

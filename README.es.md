@@ -1,5 +1,7 @@
 # Sticker Studio
 
+[![Licencia GPL-3.0-only](https://img.shields.io/badge/licencia-GPL--3.0--only-blue)](LICENSE)
+
 Convierte imágenes, GIF y videos en stickers estáticos, animados o con audio. Recorta el medio, ajusta la imagen, añade texto y símbolos, guarda proyectos en el navegador y descarga archivos.
 
 ```powershell
@@ -12,3 +14,9 @@ Abre [la aplicación local](http://127.0.0.1:5173). Necesitas Node.js 22.12 o po
 La vinculación temporal usa tu propia cuenta y requiere habilitarla en la configuración. Las credenciales web viven en memoria. La importación de paquetes con sonido sigue sin demostrarse. Los enlaces de YouTube y TikTok pueden comprobarse y ofrecer metadatos cuando se habilita el proveedor. La carga manual admite archivos que tienes permiso de usar.
 
 [Instalación](docs/INSTALLATION.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Licencias](docs/LICENSE-AUDIT.md) · [README](README.md)
+
+## Licencia
+
+El código original de Sticker Studio se licencia bajo la Licencia Pública General de GNU, únicamente en su versión 3 (`GPL-3.0-only`). Los componentes de terceros conservan sus licencias y avisos originales. La distribución de imágenes Docker, binarios y otros artefactos compilados queda pendiente del cumplimiento documentado para cada artefacto.
+
+[Texto completo de GPLv3](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.md) · [Auditoría y obligaciones de distribución](docs/LICENSE-AUDIT.md)

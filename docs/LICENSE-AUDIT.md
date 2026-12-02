@@ -1,24 +1,36 @@
 # Auditoría de licencias
 
-Revisión del árbol de trabajo al 1 de diciembre de 2026. La propuesta para el código original es **MIT**, sujeta a aprobación del titular. Mientras se resuelve, el proyecto declara `UNLICENSED` y el paquete se mantiene privado.
+Sticker Studio adopta **GPL-3.0-only** para su código original. El archivo [LICENSE](../LICENSE) contiene el texto oficial completo de GNU GPL versión 3, incluida su nota de aplicación. Los manifiestos y el lockfile usan el identificador SPDX que limita la licencia a la versión 3. Los componentes de terceros y los recursos ajenos al código conservan sus términos y avisos. [Texto publicado por GNU](https://www.gnu.org/licenses/gpl-3.0.txt) · [Identificador SPDX](https://spdx.org/licenses/GPL-3.0-only.html) · [Avisos de terceros](../THIRD_PARTY_NOTICES.md)
 
-## Dependencias y archivos distribuidos
+## Compatibilidad de las dependencias
 
-| Elemento | Licencia registrada | Atención antes de publicar |
-| --- | --- | --- |
-| React, Express, Zod, Vite, Tailwind CSS, Baileys 7.0.0-rc14 | MIT | Conservar avisos de los componentes distribuidos. Baileys es una integración no oficial. |
-| `libsignal` 6.0.0, dependencia de Baileys | GPL-3.0 | Revisar su inclusión en la imagen y la distribución del conjunto. Deshabilitar WhatsApp en la configuración sigue dejando la dependencia en la imagen. |
-| zip.js, WaveSurfer.js | BSD-3-Clause | Conservar avisos de derechos y condiciones, también para la compilación web. |
-| Lucide | ISC y avisos MIT de terceros | Conservar ambos avisos según los elementos incluidos. |
-| Manrope | OFL-1.1 | Conservar el texto de la licencia al distribuir las fuentes. |
-| FFmpeg en Docker | GPL por la configuración con `--enable-gpl` y `libx264` | Revisar avisos y oferta o acceso al código fuente correspondiente antes de publicar la imagen. |
-| `yt-dlp` | Unlicense para el código del proyecto. Algunos binarios incorporan componentes con otros términos | La imagen actual no incluye su ejecutable. Revisar la variante concreta si se añade. |
-| Marca, ilustración y sonido de demostración | Trabajo del proyecto. Ilustración generada con ImageGen, sonido sintetizado localmente | Confirmar los derechos sobre la marca y el alcance de la licencia de los activos. |
+El inventario de `package-lock.json` comprende 532 entradas externas de paquetes, 216 para producción y 316 de desarrollo, incluidas las variantes opcionales por plataforma. Se contrastaron las declaraciones con los textos instalados para los componentes con copyleft, los paquetes sin declaración en el lockfile y los recursos destacados a continuación. No se identificó una incompatibilidad de licencia en las dependencias de la aplicación con su composición actual. El resultado de compatibilidad no acredita el cumplimiento de un artefacto concreto.
 
-El lock contiene etiquetas SPDX y entradas sin etiqueta. Seis entradas sin etiqueta son enlaces internos de workspaces. Los archivos de licencia de Busboy y Streamsearch declaran MIT. El lock también enumera variantes de arquitectura de bibliotecas opcionales. La revisión de etiquetas sirve de inventario y la distribución requiere comprobar su contenido efectivo.
+| Dependencias o recursos | Resultado de la revisión |
+| --- | --- |
+| React, Express, Zod, Baileys y otras dependencias MIT, ISC, BSD y 0BSD | Términos permisivos compatibles con GPLv3. Conservar avisos de copyright y textos cuando sus licencias lo exijan, incluso al copiar código al bundle. Los archivos instalados de Busboy y Streamsearch declaran MIT aunque el lockfile carece de ese dato. |
+| Apache-2.0, incluido Sharp | Compatible con GPLv3. Conservar la licencia, los avisos aplicables y el archivo `NOTICE` cuando el componente lo incluya y sus términos lo requieran. [Compatibilidad según Apache Software Foundation](https://www.apache.org/licenses/GPL-compatibility.html) |
+| `libsignal` 6.0.0, transitiva de Baileys | El manifiesto instalado declara `GPL-3.0`, identificador SPDX histórico, y el README remite a GPLv3. Compatible con la versión elegida para Sticker Studio. Permanece en las dependencias de producción cuando la función de WhatsApp está desactivada. Conservar sus avisos y facilitar el código fuente correspondiente al distribuirlo. |
+| Binarios opcionales de Sharp y libvips | El lockfile declara variantes con LGPL-3.0-or-later y expresiones que incluyen Apache-2.0 y MIT. Son compatibles con GPLv3 en la composición actual si se cumplen sus condiciones. Verificar el contenido real de cada binario, sus componentes enlazados y las condiciones de modificación, reemplazo o reenlace que correspondan. [Licencias de Sharp](https://sharp.pixelplumbing.com/#licensing) |
+| BlueOak-1.0.0, incluido `lru-cache` | Licencia permisiva con condición de asegurar que quienes reciben una copia también obtengan sus términos. [Texto de Blue Oak](https://blueoakcouncil.org/license/1.0.0) |
+| Manrope, OFL-1.1 | Fuente distribuida como recurso separado con su licencia y atribución. Si se distribuyen variantes modificadas, comprobar también las restricciones de nombres reservados que apliquen. |
+| Herramientas de desarrollo y sus datos | El lockfile incluye MPL-2.0 en Lightning CSS, CC-BY-4.0 en `caniuse-lite` y Python-2.0 en `argparse`. El Dockerfile omite dependencias de desarrollo en la etapa final. Si se redistribuyen estas herramientas, sus archivos o sus datos, revisar el contenido y aplicar sus obligaciones específicas, incluidas las de MPL sobre archivos cubiertos y las de atribución para CC-BY. [Preguntas frecuentes sobre MPL](https://www.mozilla.org/en-US/MPL/2.0/FAQ/) |
+| `yt-dlp` opcional | El código del proyecto usa Unlicense y ciertos binarios incorporan componentes con otros términos. La imagen de Sticker Studio carece de este ejecutable. Inventariar y revisar la distribución exacta antes de incluirla. [Licencia de yt-dlp](https://github.com/yt-dlp/yt-dlp#license) |
 
-Fuentes: [Baileys](https://github.com/WhiskeySockets/Baileys/blob/master/LICENSE) · [Libsignal](https://github.com/WhiskeySockets/libsignal-node) · [FFmpeg](https://ffmpeg.org/legal.html) · [Manrope](https://github.com/sharanda/manrope/blob/master/OFL.txt) · [Lucide](https://lucide.dev/license) · [yt-dlp](https://github.com/yt-dlp/yt-dlp#license)
+### FFmpeg y FFprobe en Docker
+
+El Dockerfile compila FFmpeg 9.1 con `--enable-gpl` y `--enable-libx264`, sin `--enable-version3` ni `--enable-nonfree`. Esta configuración usa **GPL versión 2 o posterior** para los ejecutables de FFmpeg. Sticker Studio los invoca como procesos separados. Los ejecutables mantienen su licencia propia en la imagen, junto con los términos de x264 y de las otras bibliotecas enlazadas. Cualquier cambio de configuración, de bibliotecas o de integración exige revisar la combinación exacta antes de distribuirla. [Licencia de FFmpeg](https://ffmpeg.org/legal.html) · [Dockerfile](../infrastructure/docker/Dockerfile)
+
+## Obligaciones pendientes para distribuir imágenes y binarios
+
+1. **Inventariar cada artefacto final.** Registrar la revisión de Sticker Studio, las plataformas, el digest de la imagen base y las versiones exactas de Node.js, FFmpeg, FFprobe, x264, las bibliotecas Debian, los paquetes npm y los recursos incluidos. Inspeccionar los archivos y avisos de las capas efectivamente distribuidas, incluidos los binarios opcionales de Sharp o libvips que npm seleccione por plataforma.
+2. **Preparar el código fuente correspondiente a los artefactos.** Incluir el código exacto de Sticker Studio y los componentes cubiertos aplicables, entre ellos libsignal, FFmpeg y las bibliotecas con obligaciones de fuente, como x264 y las variantes pertinentes de libvips. Conservar los parches, las opciones de configuración y los scripts necesarios para generar e instalar los binarios correspondientes. Verificar qué requisitos de LGPL aplican a la instalación, al reemplazo y al reenlace. Un enlace genérico a la rama actual de un proyecto no asegura que el código coincida con el binario entregado.
+3. **Entregar avisos y licencias con los artefactos.** Incluir los textos completos y avisos requeridos para el código de Sticker Studio, las dependencias empaquetadas, la compilación web, las fuentes, Node.js y los paquetes del sistema. Conservar atribuciones y avisos de modificaciones cuando corresponda. Confirmar los derechos de redistribución de la marca y los recursos visuales que se incluyan.
+4. **Configurar el acceso a la fuente por cada versión publicada.** Para descargas de objetos cubiertos por GPLv3, aplicar una modalidad válida de la sección 6. Si se usa la modalidad de descarga de la sección 6(d), ofrecer acceso equivalente a la fuente correspondiente sin coste adicional e indicar junto al binario dónde obtenerla. Verificar las condiciones aplicables a cada componente GPL/LGPL y, si la entrega corresponde a un producto de usuario cubierto por GPLv3, los requisitos sobre información de instalación. La revisión incluye los paquetes web compilados que se entreguen a usuarios.
+5. **Comprobar la entrega antes de publicar.** Desde una ubicación limpia, identificar desde cada imagen o descarga su fuente exacta y sus avisos. Esta comprobación también aplica a binarios o instaladores de Windows, macOS y Linux que se distribuyan aparte, con las licencias de su propia compilación. Mantener suspendida la publicación de imágenes Docker mientras existan obligaciones de distribución pendientes.
+
+[GNU GPLv3, secciones 4–6](../LICENSE) · [Preguntas frecuentes de GNU sobre GPL](https://www.gnu.org/licenses/gpl-faq.html)
 
 ## Estado
 
-Pendientes la decisión sobre la licencia del código original y la revisión de los avisos y obligaciones de cada artefacto de distribución. El código y los contenedores se prepararon para uso y verificación locales.
+La elección de licencia del código original y la revisión de compatibilidad están completas. Quedan pendientes el inventario final por artefacto, la entrega del código fuente correspondiente y el empaquetado verificable de los avisos y textos de licencia. Las compilaciones locales sirven para desarrollo y verificación.

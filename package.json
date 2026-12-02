@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Self-hosted studio for static, animated and experimental native WhatsApp sound stickers",
   "author": "Sticker Studio",
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-only",
   "private": true,
   "type": "module",
   "workspaces": [
