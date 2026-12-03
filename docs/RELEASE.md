@@ -1,48 +1,13 @@
-# Publicación prevista de v0.1.0-alpha
+# Publicaciones de Sticker Studio
 
-## Notas de versión
+`v0.1.2-alpha` corrige la sincronización de Playwright y documenta la entrega del proyecto a la comunidad. Es una prerelease de código fuente. El repositorio queda abierto a contribuciones, sin garantía de mantenimiento activo ni soporte. [Repositorio](https://github.com/yodavid1992/sticker-studio) · [Cambios](../CHANGELOG.md) · [Diagnóstico de CI](CI.md) · [Issues](https://github.com/yodavid1992/sticker-studio/issues)
 
-Sticker Studio incorpora un editor web bilingüe y autoalojado para crear stickers estáticos, animados y con audio. Incluye recorte, texto, símbolos, controles de audio, proyectos locales y exportación de paquetes visuales convencionales. Las PoC de la CLI siguen disponibles.
+## Alcance de la alpha
 
-La integración de WhatsApp es experimental y está desactivada por defecto. La PoC de CLI verificó el reenvío con audio. El uso de cuentas reales con el editor web y la importación de paquetes con sonido siguen pendientes. YouTube y TikTok admiten consulta opcional de metadatos y carga manual de una copia autorizada.
+La integración web de WhatsApp sigue siendo experimental y está deshabilitada por defecto. La CLI verificó el reenvío con sonido. Quedan pendientes la validación con teléfonos desde el editor web y la importación de paquetes que conserven el audio. YouTube y TikTok admiten consulta opcional de metadatos y carga manual de una copia autorizada. [Informe de validación](ALPHA-REPORT.md)
 
-[Hallazgos y mediciones](ALPHA-REPORT.md) · [Cambios](../CHANGELOG.md) · [Revisión de licencias](LICENSE-AUDIT.md)
+La imagen Docker se utiliza en CI para verificar el código. La publicación de imágenes y binarios queda pendiente del inventario, la entrega del código fuente correspondiente y los avisos que exige cada artefacto. El código original usa GPL-3.0-only. [Auditoría de licencias](LICENSE-AUDIT.md)
 
-## Datos del repositorio
+## Verificación antes de publicar
 
-- Nombre `sticker-studio`
-- Descripción “Open-source sticker creator with video editing, audio extraction, animated stickers and experimental native WhatsApp Sound Sticker support.”
-- Temas `stickers`, `sticker-maker`, `sound-stickers`, `whatsapp`, `webp`, `opus`, `ffmpeg`, `yt-dlp`, `react`, `typescript`, `nodejs`, `open-source`, `video-editor`, `audio-editor`, `self-hosted`, `docker`
-
-Git está disponible localmente y el repositorio tiene historial y un remoto `origin` configurado. GitHub CLI no está disponible en el entorno de evaluación.
-
-## Publicación manual tras las aprobaciones
-
-Usa el repositorio designado por el titular una vez concluida la prueba real y revisados el árbol y su historial. El código original se licencia bajo GPL-3.0-only. Para publicar artefactos, verifica las obligaciones de [distribución](LICENSE-AUDIT.md). Inspecciona el destino, los archivos preparados y la rama antes de publicar.
-
-```sh
-git status --short
-git remote -v
-git diff --cached --name-only
-gitleaks git . --redact=100
-```
-
-Con GitHub CLI autenticada en la cuenta que debe administrar el repositorio, usa los siguientes comandos para crear el repositorio cuando corresponda, publicar la rama aprobada y crear la prerelease. Si existe un repositorio, conserva su historial y usa el remoto designado.
-
-```sh
-gh auth status
-gh repo create OWNER/sticker-studio --public --description "Open-source sticker creator with video editing, audio extraction, animated stickers and experimental native WhatsApp Sound Sticker support."
-# Configura origin solo en un repositorio local sin remoto.
-git remote add origin https://github.com/OWNER/sticker-studio.git
-git push origin main
-git tag -a v0.1.0-alpha -m "Sticker Studio v0.1.0-alpha"
-git push origin v0.1.0-alpha
-gh release create v0.1.0-alpha --repo OWNER/sticker-studio --prerelease --verify-tag --notes-file CHANGELOG.md
-```
-
-Tras resolver la distribución del contenedor y obtener autorización separada, la imagen local puede etiquetarse para GHCR. El workflow de CI solo construye la imagen.
-
-```sh
-docker tag sticker-studio-studio:latest ghcr.io/owner/sticker-studio:0.1.0-alpha
-docker push ghcr.io/owner/sticker-studio:0.1.0-alpha
-```
+Comprueba el remoto, revisa los cambios preparados y ejecuta la auditoría de secretos y las pruebas descritas en [Instalación](INSTALLATION.md). Para una prerelease, verifica `Verify Sticker Studio` tanto en `main` como en la etiqueta del mismo commit. Publica la release de código fuente cuando hayan pasado ambas ejecuciones. Conserva las etiquetas y publicaciones anteriores. [Publicaciones en GitHub](https://github.com/yodavid1992/sticker-studio/releases)

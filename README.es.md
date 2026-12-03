@@ -4,6 +4,8 @@
 
 Convierte imágenes, GIF y videos en stickers estáticos, animados o con audio. Recorta el medio, ajusta la imagen, añade texto y símbolos, guarda proyectos en el navegador y descarga archivos.
 
+Sticker Studio es un proyecto experimental abierto a contribuciones de la comunidad. Con esta alpha termina la participación activa del autor. El mantenimiento, el soporte y las futuras versiones quedan sin garantía. [Issues de la comunidad](https://github.com/yodavid1992/sticker-studio/issues)
+
 ```powershell
 npm.cmd ci
 npm.cmd run dev

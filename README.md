@@ -6,6 +6,8 @@
 
 Editor web autoalojado de stickers estáticos, animados y con audio. Recorta archivos locales, añade texto y símbolos, exporta resultados y guarda proyectos en el navegador. La integración experimental con WhatsApp usa una sesión temporal de la cuenta que el usuario vincula. Está deshabilitada por defecto.
 
+Sticker Studio es un proyecto experimental abierto a contribuciones de la comunidad. Con esta alpha termina la participación activa del autor. El mantenimiento, el soporte y las futuras versiones quedan sin garantía. [Issues de la comunidad](https://github.com/yodavid1992/sticker-studio/issues)
+
 [English README](README.en.md) · [Instalación](docs/INSTALLATION.md) · [API](docs/API.md) · [Informe de validación](docs/ALPHA-REPORT.md)
 
 ## Ejecutar la aplicación web

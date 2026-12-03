@@ -4,6 +4,8 @@
 
 Sticker Studio is a self-hosted editor for static, animated and experimental native WhatsApp sound stickers. Import a file, trim its video or audio, add text and symbols, and export the result. The library keeps projects in the current browser.
 
+Sticker Studio is an experimental project open to community contributions. The original maintainer is stepping back from active development with this alpha. Maintenance, support and future releases are not guaranteed. [Community issues](https://github.com/yodavid1992/sticker-studio/issues)
+
 ```sh
 npm ci
 npm run dev
