@@ -8,7 +8,12 @@ test('uses localized navigation, theme and available upload-to-download workflow
   await page.getByRole('button', { name: 'Cambiar a español' }).click()
   await expect(page.getByRole('heading', { name: 'Convierte cualquier momento en un sticker.' })).toBeVisible()
   await page.getByRole('button', { name: 'Switch to English' }).click()
-  await page.getByTestId('landing-file').setInputFiles('apps/web/public/sound-mascot.webp')
+  await expect(page.getByRole('heading', { name: 'Turn anything into a sticker.' })).toBeVisible()
+  const [upload] = await Promise.all([
+    page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname === '/api/media/upload'),
+    page.getByTestId('landing-file').setInputFiles('apps/web/public/sound-mascot.webp'),
+  ])
+  expect(upload.status(), 'The media upload must be accepted before navigating to the editor').toBe(201)
   await expect(page).toHaveURL(/\/create$/)
   await page.getByRole('button', { name: 'Text', exact: true }).click()
   await page.getByPlaceholder('Type your caption').fill('Hello Studio')
